@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Chat</title>
+  <link rel="stylesheet" href="chatbox.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">💬</div>
+          <span class="brand-name">NeuroChat</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Chats</p>
+        <div class="chat-list">
+          <div class="chat-item active">
+            <div class="chat-item-avatar bot">🤖</div>
+            <div class="chat-item-info">
+              <span class="chat-item-name">NeuroChat</span>
+              <span class="chat-item-preview">Hey! I'm here to help…</span>
+            </div>
+            <span class="chat-item-badge" id="unreadBadge" style="display:none">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">Y</div>
+          <div class="user-info">
+            <span class="user-name">You</span>
+            <span class="user-status">● Online</span>
+          </div>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-main">
+
+      <!-- Top bar -->
+      <header class="chat-topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" title="Open sidebar">☰</button>
+          <div class="topbar-avatar bot">🤖</div>
+          <div class="topbar-info">
+            <h1 class="topbar-name">NeuroChat</h1>
+            <p class="topbar-status" id="topbarStatus"><span class="online-dot"></span> Online</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Search" id="searchBtn">🔍</button>
+          <button class="icon-btn danger-btn" title="Clear chat" id="clearBtn">🗑️</button>
+        </div>
+      </header>
+
+      <!-- Search bar -->
+      <div class="search-bar" id="searchBar" style="display:none">
+        <input type="text" id="searchInput" placeholder="Search messages…" />
+        <button id="searchClose">✕</button>
+      </div>
+
+      <!-- Messages -->
+      <section class="messages-area" id="messagesArea" role="log" aria-live="polite" aria-label="Chat messages"></section>
+
+      <!-- Input area -->
+      <footer class="input-area">
+        <div class="input-row">
+          <button class="icon-btn emoji-btn" id="emojiBtn" title="Emoji">😊</button>
+          <div class="input-wrapper">
+            <textarea
+              id="msgInput"
+              placeholder="Type a message…"
+              rows="1"
+              aria-label="Message input"
+              autocomplete="off"
+            ></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Emoji Picker Popup -->
+  <div class="emoji-picker" id="emojiPicker" style="display:none">
+    <div class="emoji-grid" id="emojiGrid"></div>
+  </div>
+
+  <script src="chatbox.js"></script>
+</body>
+</html>
